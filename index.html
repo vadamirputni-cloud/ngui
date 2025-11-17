@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University of Embu - CRE Student Portal</title>
+
+<style>:root {
+    --primary-color: #2E8B57;    /* Sea Green */
+    --secondary-color: #F0FFF0;  /* Honeydew */
+    --accent-color: #FFA500;     /* Orange */
+    --text-color: #333;
+    --card-bg: #FFFFFF;           /* White for cards */
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+h2, h3, h4 {
+    margin: 0 0 12px 0;
+    color: var(--primary-color);
+}
+
+.center-box {
+    max-width: 420px;
+    margin: 120px auto;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    text-align: center;
+}
+
+input, textarea, select { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 12px 0; 
+    border: 1px solid #aaa; 
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button { 
+    padding: 12px 28px; 
+    margin: 8px 0; 
+    border: none; 
+    border-radius: 8px; 
+    background: var(--accent-color); 
+    color: white; 
+    cursor: pointer; 
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+button:hover { background: darkorange; }
+
+.navbar { 
+    background: var(--primary-color); 
+    color: white; 
+    padding: 16px 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    font-weight: 600;
+    box-shadow: 0 3px 6px var(--shadow-color);
+}
+
+.menu-icon { 
+    cursor: pointer; 
+    font-size: 28px; 
+}
+
+.side-menu { 
+    width: 260px; 
+    background: var(--primary-color); 
+    height: 100%; 
+    position: fixed; 
+    top: 0; 
+    left: -270px; 
+    padding-top: 25px; 
+    transition: 0.3s; 
+    color: white; 
+    z-index: 1000; 
+    font-weight: 500;
+}
+
+.side-menu.open { left: 0; }
+.side-menu a { 
+    display: block; 
+    padding: 14px 22px; 
+    color: white; 
+    text-decoration: none; 
+    font-size: 16px; 
+    border-radius: 5px;
+    margin: 4px 10px;
+    transition: background 0.3s;
+}
+
+.side-menu a:hover { 
+    background: #1E5941; 
+}
+
+.container { 
+    padding: 25px; 
+    margin-left: 0; 
+    transition: margin-left 0.3s; 
+}
+
+.container.shifted { margin-left: 260px; }
+
+.card { 
+    background: var(--card-bg); 
+    padding: 20px; 
+    border-radius: 10px; 
+    margin: 15px 0; 
+    box-shadow: 0 6px 12px var(--shadow-color); 
+}
+
+.hidden { display: none; }
+
+footer { 
+    text-align: center; 
+    background: var(--primary-color); 
+    color: white; 
+    padding: 14px; 
+    margin-top: 40px; 
+    font-weight: 500;
+}
+
+ul { padding-left: 22px; }
+textarea { resize: none; }
+
+input:focus, textarea:focus { 
+    outline: none; 
+    border: 1.5px solid var(--accent-color); 
+    box-shadow: 0 0 8px rgba(255,165,0,0.3);
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="center-box">
+    <h2>Kyuluni Senior School</h2>
+  <h2>Kelvin Ngui</h2>
+  <h3>My Geography Student Portal</h3>
+  <input type="text" id="username" placeholder="Enter Name">
+  <input type="text" id="studentID" placeholder="Enter Student ID">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu hidden">
+  <a onclick="showPage('dashboard')">Dashboard</a>
+  <a onclick="showPage('timetable')">Timetable & Planner</a>
+  <a onclick="showPage('quiz')">Online Quiz</a>
+  <a onclick="showPage('fees')">Fees Tracking</a>
+  <a onclick="showPage('library')">Library</a>
+  <a onclick="showPage('chat')">Student Chat</a>
+  <a onclick="showPage('assignments')">Assignments</a>
+  <a onclick="showPage('notes')">Notes & Revision</a>
+  <a onclick="showPage('events')">Events</a>
+  <a onclick="showPage('analytics')">CRE Results</a>
+  <a onclick="showPage('counseling')">Counseling</a>
+  <a onclick="showPage('attendance')">Attendance</a>
+  <a onclick="logout()">Logout</a>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Welcome,Deborah Aberi <span id="studentName"></span></h3></div>
+  <div class="card"><h3>Dashboard Overview</h3><p>Select a feature from the menu to start.</p></div>
+</div>
+
+<!-- TIMETABLE -->
+<div id="timetable" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Digital Timetable & Planner</h3></div>
+  <div class="card">
+    <h4>Weekly Timetable</h4>
+    <p>Mon: Geography Lecture</p>
+    <p>Tue: Lab / Seminar</p>
+    <p>Wed: Tutorial</p>
+    <p>Thu: Project Work</p>
+    <p>Fri: Revision</p>
+    <textarea id="planner" placeholder="Add your weekly plans..."></textarea>
+    <button onclick="savePlanner()">Save Planner</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Geography Quiz</h3></div>
+  <div class="card">
+    <h4>Geography Quiz Questions:</h4>
+    <p>1. What is the longest river in the world?</p>
+    <p>2. Name the largest desert on Earth.</p>
+    <p>3. Which continent has the most countries?</p>
+    <p>4. What is the capital city of Canada?</p>
+    <p>5. Which ocean is the deepest?</p>
+    <p>6. Name the tallest mountain in Africa.</p>
+    <p>7. Which country has the largest population?</p>
+    <p>8. What is the capital of Australia?</p>
+    <p>9. Which river flows through Egypt?</p>
+    <p>10. Name the largest lake in Africa.</p>
+    <p>11. Which country has the most natural lakes?</p>
+    <p>12. What is the smallest country in the world by area?</p>
+    <p>13. Name the continent where the Sahara Desert is located.</p>
+    <p>14. Which country is famous for its fjords?</p>
+    <p>15. What is the longest mountain range in the world?</p>
+    <p>16. Name the capital of Japan.</p>
+    <p>17. Which ocean borders the east coast of the United States?</p>
+    <p>18. Name the island country south of India.</p>
+    <p>19. Which river forms part of the border between the US and Mexico?</p>
+    <p>20. What is the largest country in South America?</p>
+    <p>21. Name the largest rainforest in the world.</p>
+    <p>22. Which country is known as the Land of the Rising Sun?</p>
+    <p>23. Name the capital city of France.</p>
+    <p>24. What is the deepest point on Earth?</p>
+    <p>25. Which desert is located in northern China and southern Mongolia?</p>
+  </div>
+</div>
+
+
+
+<!-- FEES -->
+<div id="fees" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>School Fees Tracking</h3></div>
+  <div class="card">
+    <p>Total Fees: $1500</p>
+    <p>Paid: $<span id="paidFees">0</span></p>
+    <input type="number" id="feePay" placeholder="Enter amount to pay">
+    <button onclick="payFees()">Pay</button>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div id="library" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Library</h3></div>
+  <div class="card">
+    <ul>
+      <li>Physical Geography</li>
+      <li>Human Geography</li>
+      <li>Climatology</li>
+      <li>Geomorphology</li>
+      <li>Hydrology</li>
+      <li>Biogeography</li>
+      <li>Soil Science</li>
+      <li>Cartography and Map Reading</li>
+      <li>Population Geography</li>
+      <li>Urban Geography</li>
+      <li>Economic Geography</li>
+      <li>Political Geography</li>
+      <li>Environmental Geography</li>
+      <li>Regional Geography of Africa</li>
+      <li>Geographical Information Systems (GIS)</li>
+      <li>Remote Sensing</li>
+      <li>Transportation Geography</li>
+      <li>Tourism Geography</li>
+      <li>Geopolitics</li>
+      <li>Natural Resources and Sustainability</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- CHAT -->
+<div id="chat" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Student Chat / Support</h3></div>
+  <div class="card">
+    <textarea id="chatInput" placeholder="Type message"></textarea>
+    <button onclick="sendMessage()">Send</button>
+    <ul id="chatBox"></ul>
+  </div>
+</div>
+
+<!-- ASSIGNMENTS -->
+<div id="assignments" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Assignment Submission</h3></div>
+  <div class="card">
+    <textarea id="assignmentInput" placeholder="Write assignment or paste link"></textarea>
+    <button onclick="submitAssignment()">Submit</button>
+    <ul id="assignmentList"></ul>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Digital Notes & Revision Hub</h3></div>
+  <div class="card">
+    <textarea id="noteInput" placeholder="Add notes"></textarea>
+    <button onclick="saveNote()">Save Note</button>
+    <ul id="noteList"></ul>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div id="events" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>School Events</h3></div>
+  <div class="card">
+    <ul>
+      <li> Seminar: Nov 20</li>
+      <li>Project Deadline: Nov 30</li>
+      <li>Exam Revision: Dec 10</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ANALYTICS / CRE RESULTS -->
+<div id="analytics" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Geography Subject Results</h3></div>
+  <div class="card">
+    <h4>Geography Units Scores</h4>
+    <ul>
+      <li>Physical Geography: <span id="unit1">85% (A)</span></li>
+      <li>Human Geography: <span id="unit2">78% (B+)</span></li>
+      <li>Climatology: <span id="unit3">92% (A+)</span></li>
+      <li>Geomorphology: <span id="unit4">80% (A-)</span></li>
+      <li>Hydrology: <span id="unit5">88% (A)</span></li>
+      <li>Biogeography: <span id="unit6">90% (A+)</span></li>
+      <li>Soil Science: <span id="unit7">82% (A-)</span></li>
+      <li>Cartography and Map Reading: <span id="unit8">85% (A)</span></li>
+      <li>Population Geography: <span id="unit9">79% (B+)</span></li>
+      <li>Urban Geography: <span id="unit10">87% (A)</span></li>
+      <li>Economic Geography: <span id="unit11">90% (A+)</span></li>
+      <li>Political Geography: <span id="unit12">83% (A-)</span></li>
+      <li>Environmental Geography: <span id="unit13">86% (A)</span></li>
+      <li>Regional Geography of Africa: <span id="unit14">81% (A-)</span></li>
+      <li>Geographical Information Systems (GIS): <span id="unit15">89% (A)</span></li>
+      <li>Remote Sensing: <span id="unit16">84% (A-)</span></li>
+      <li>Natural Resources and Sustainability: <span id="unit17">88% (A)</span></li>
+    </ul>
+  </div>
+</div>
+
+
+
+<!-- COUNSELING -->
+<div id="counseling" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Online Counseling Booking</h3></div>
+  <div class="card">
+    <input type="date" id="counselDate">
+    <button onclick="bookCounsel()">Book Counseling</button>
+    <p id="counselResult"></p>
+  </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Attendance</h3></div>
+  <div class="card">
+    <p>Total Lectures: 20</p>
+    <p>Attended: 18</p>
+    <p>Attendance: 90%</p>
+  </div>
+</div>
+
+<footer>© 2025 University of Embu - CRE Student Portal</footer>
+
+<script>
+// LOGIN FUNCTIONALITY
+function login(){
+  let name = username.value.trim();
+  let id = studentID.value.trim();
+  if(!name || !id){
+    alert("Please enter both Name and Student ID");
+    return;
+  }
+  localStorage.setItem("studentName", name);
+  localStorage.setItem("studentID", id);
+  loginPage.style.display="none";
+  sideMenu.classList.remove("hidden");
+  showPage("dashboard");
+}
+
+// MENU & NAVIGATION
+function toggleMenu(){ sideMenu.classList.toggle("open"); }
+function hideAll(){ 
+  let pages = document.querySelectorAll(".container");
+  pages.forEach(p=>p.style.display="none"); 
+}
+function showPage(id){
+  hideAll();
+  document.getElementById(id).style.display="block";
+  document.getElementById("studentName").innerText = localStorage.getItem("studentName");
+  if(sideMenu.classList.contains("open")) sideMenu.classList.remove("open");
+}
+
+// FEES
+let totalFees = 1500;
+let paid = 0;
+function payFees(){
+  let amt = parseFloat(feePay.value);
+  if(!amt || amt<=0){ alert("Enter a valid amount"); return;}
+  paid+=amt;
+  if(paid>totalFees) paid = totalFees;
+  paidFees.innerText=paid;
+  feePay.value="";
+}
+
+// PLANNER
+function savePlanner(){
+  localStorage.setItem("planner", planner.value);
+  alert("Planner saved!");
+}
+
+// QUIZ
+function submitQuiz(){
+  let ans = quizAnswer.value.trim().toLowerCase();
+  quizResult.innerText = (ans==="love your neighbor") ? "Correct!" : "Wrong!";
+}
+
+// CHAT
+function sendMessage(){
+  let msg = chatInput.value.trim();
+  if(!msg) return;
+  let list = JSON.parse(localStorage.getItem("chat")||"[]");
+  list.push(localStorage.getItem("studentName")+": "+msg);
+  localStorage.setItem("chat", JSON.stringify(list));
+  chatInput.value="";
+  updateChat();
+}
+function updateChat(){
+  let list = JSON.parse(localStorage.getItem("chat")||"[]");
+  chatBox.innerHTML="";
+  list.forEach(m=>{ let li=document.createElement("li"); li.innerText=m; chatBox.appendChild(li);});
+}
+updateChat();
+
+// ASSIGNMENTS
+function submitAssignment(){
+  let txt = assignmentInput.value.trim();
+  if(!txt) return;
+  let list = JSON.parse(localStorage.getItem("assignments")||"[]");
+  list.push(txt);
+  localStorage.setItem("assignments", JSON.stringify(list));
+  assignmentInput.value="";
+  loadAssignments();
+}
+function loadAssignments(){
+  let list = JSON.parse(localStorage.getItem("assignments")||"[]");
+  assignmentList.innerHTML="";
+  list.forEach(a=>{ let li=document.createElement("li"); li.innerText=a; assignmentList.appendChild(li); });
+}
+loadAssignments();
+
+// NOTES
+function saveNote(){
+  let txt = noteInput.value.trim();
+  if(!txt) return;
+  let list = JSON.parse(localStorage.getItem("notes")||"[]");
+  list.push(txt);
+  localStorage.setItem("notes", JSON.stringify(list));
+  noteInput.value="";
+  loadNotes();
+}
+function loadNotes(){
+  let list = JSON.parse(localStorage.getItem("notes")||"[]");
+  noteList.innerHTML="";
+  list.forEach(n=>{ let li=document.createElement("li"); li.innerText=n; noteList.appendChild(li); });
+}
+loadNotes();
+
+// COUNSELING
+function bookCounsel(){
+  let date = counselDate.value;
+  if(!date){ counselResult.innerText="Pick a date!"; return;}
+  counselResult.innerText="Counseling booked for "+date;
+}
+
+// LOGOUT
+function logout(){ localStorage.clear(); location.reload(); }
+</script>
+
+</body>
+</html>
